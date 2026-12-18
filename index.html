@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Frameflow — Video to process</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+:root{--brand:#fc6434;--tint:#40251e;--line:#34363e;background:#15161b;color:#f2f2f5}
+.logo i{background:repeating-linear-gradient(110deg,#ff784d 0 6px,transparent 6px 10px);border-radius:3px}
+button,input,select,.panel{background:#202127}
+.primary{color:#191717}
+#viewer{position:relative;aspect-ratio:16/9;background:#0b0b10;border-radius:14px;overflow:hidden}
+video{width:100%;height:100%;object-fit:contain}
+#rail{position:relative;height:48px;background:repeating-linear-gradient(90deg,#44454d 0 1px,transparent 1px 9px);margin-top:20px}
+#rail button{position:absolute;padding:0;bottom:0;height:35px;background:#663e33;border:1px solid #ef7445;border-radius:5px;overflow:hidden;font:12px monospace}
+#rail button[aria-pressed=true]{background:#fe7844;color:#1e1411}
+#timeline article{display:grid;grid-template-columns:100px 1fr;align-items:start;gap:12px;border-top:1px solid var(--line);padding:15px 0}
+#timeline input{width:100%;border:0;background:#17181c;padding:7px}
+#timeline img{width:100%;border-radius:6px}
+#timeline button{padding:4px 8px;font-size:12px}
+#timeline article>button{padding:0;overflow:hidden}
+#timeline{max-height:64vh;overflow:auto}
+label{font-size:13px}#quality{max-width:110px}
+output{color:#ffab82;font-size:14px}
+#stage.drag{outline:2px dashed var(--brand)}
+@media print{body,.panel,input{background:white;color:black}#timeline{max-height:none;overflow:visible}#timeline article>button{display:block}#timeline input{background:white}}
+</style>
+<header><div class="logo"><i></i> Frameflow</div><div class="row"><small>LOCAL STUDIO</small><button id="demo">Sample clip</button><button id="open" class="primary">＋ Import video</button><input id="file" type="file" accept="video/*" hidden></div></header>
+<div class="bar"><div><h1>Recording to workflow.</h1><p>Find visual changes, verify the evidence, publish an editable guide.</p></div><span class="tag" id="badge">READY</span></div>
+<main><div id="stage" class="panel stack"><div class="bar"><b id="source">Vibe coding · Synthetic example</b><small id="length"></small></div>
+<div id="viewer"><video controls muted playsinline preload="auto" src="demo.webm"></video></div>
+<div id="rail"></div>
+<div class="bar"><label>Change threshold　<input type="range" min="1" max="20" value="3" id="quality"> <span id="pct">3%</span></label><button class="primary" id="analyze">Extract steps →</button></div>
+<output id="status">Drop a video here or analyze the sample. Processing stays on this device.</output>
+<details><summary>How extraction works</summary><p>Up to 480 frames are sampled. A step starts when the share of pixels with a large color change exceeds the threshold. Cursor movements, subtle edits and brief states may be missed. Sample step names are annotated. For your own video, use local OCR or vision to suggest titles and verify before export.</p></details>
+<div class="tools"><button id="ocr">Read text · OCR</button><button id="vision">Local AI · Suggest steps</button></div><p style="font-size:13px">Optional · Run serve.py for Tesseract or a local Ollama vision model. Only use recordings you’re authorized to process.</p></div>
+<div class="panel stack"><div class="bar"><h2>Process map</h2><button id="mark">＋ At playhead</button></div>
+<div id="timeline"></div><div class="tools"><button id="md">Markdown ↓</button><button id="json">JSON ↓</button><button id="guide" class="primary">Visual guide ↓</button></div>
+<p style="font-size:13px">Review editable titles. Visual guides include screen images.</p></div></main>
+<script src="flow.js"></script></html>
